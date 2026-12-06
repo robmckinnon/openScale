@@ -187,6 +187,7 @@
     <string name="measurement_type_icw">Intracellular water</string>
     <string name="measurement_type_protein">Protein</string>
     <string name="measurement_type_total_muscle">Total muscle</string>
+    <string name="measurement_type_subcutaneous_fat">Subcutaneous fat</string>
     <string name="measurement_type_metabolic_age">Metabolic age</string>
     <string name="picooc_calibration_description">PICOOC learns a stable body-composition anchor from four nearby BIA measurements.</string>
     <string name="picooc_calibration_no_measurements">Calibration has not started yet.</string>
