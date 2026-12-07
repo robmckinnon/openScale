@@ -492,6 +492,7 @@ class ScaleFactoryTest {
             "fitdays.fg2202wb",
             "fittrack.dara_2.0",
             "healthkeep.smart_scale",
+            "healthfun.fg2004b",
             "hesley.yunchen",
             "hoffen.bbs-8107",
             "hoffen.ho-36",

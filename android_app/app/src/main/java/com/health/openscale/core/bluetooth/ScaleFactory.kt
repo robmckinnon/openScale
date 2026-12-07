@@ -89,6 +89,7 @@ import com.health.openscale.core.bluetooth.scales.SinocareHandler
 import com.health.openscale.core.bluetooth.scales.SoehnleHandler
 import com.health.openscale.core.bluetooth.scales.SppScaleAdapter
 import com.health.openscale.core.bluetooth.scales.TaylorBIAHandler
+import com.health.openscale.core.bluetooth.scales.HealthfunFG2004BHandler
 import com.health.openscale.core.bluetooth.scales.DrTrustSSW532Handler
 import com.health.openscale.core.bluetooth.scales.EEBBLHandler
 import com.health.openscale.core.bluetooth.scales.StandardBeurerSanitasHandler
@@ -191,6 +192,7 @@ class ScaleFactory @Inject constructor(
             ::VitafitVT701Handler,
             ::EEBBLHandler,
             ::FitTrackDaraHandler,
+            ::HealthfunFG2004BHandler,
             ::DrTrustSSW532Handler,
             ::AAAxHandler,
             ::MGBHandler,
