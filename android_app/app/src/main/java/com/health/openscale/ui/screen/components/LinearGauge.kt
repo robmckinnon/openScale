@@ -91,7 +91,7 @@ fun LinearGauge(
         ConstraintLayout(
             Modifier
                 .fillMaxWidth()
-                .height(14.dp)
+                .heightIn(min = 14.dp)
                 .padding(horizontal = 4.dp)
         ) {
             val gMin  = createGuidelineFromAbsoluteLeft(fraction = fMin)
@@ -189,7 +189,7 @@ fun LinearGauge(
         ConstraintLayout(
             Modifier
                 .fillMaxWidth()
-                .height(20.dp)
+                .heightIn(min = 20.dp)
                 .padding(horizontal = 4.dp)
         ) {
             val gVal = createGuidelineFromAbsoluteLeft(fraction = fVal)
