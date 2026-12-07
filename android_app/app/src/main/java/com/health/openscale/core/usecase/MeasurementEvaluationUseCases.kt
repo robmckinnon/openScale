@@ -18,6 +18,7 @@
 package com.health.openscale.core.usecase
 
 import com.health.openscale.core.data.MeasurementType
+import com.health.openscale.core.data.GenderType
 import com.health.openscale.core.model.UserEvaluationContext
 import com.health.openscale.core.data.EvaluationState
 import com.health.openscale.core.data.UnitType
@@ -105,8 +106,29 @@ class MeasurementEvaluationUseCases @Inject constructor() {
             MeasurementType.WHTR     -> evalWHtR(value, ageYears)
             MeasurementType.WHR      -> evalWHR(value, ageYears, userEvaluationContext.gender)
             MeasurementType.VISCERAL_FAT -> evalVisceralFat(value, ageYears)
-            else -> null
+            else -> when (type.identity) {
+                // Healthfun's subcutaneous-fat bands are vendor-defined and are not
+                // represented by the built-in body-fat evaluator.
+                "ble.subcutaneous_fat" -> evalSubcutaneousFat(value, userEvaluationContext.gender)
+                else -> null
+            }
         }
+    }
+
+    private fun evalSubcutaneousFat(
+        value: Float,
+        gender: GenderType,
+    ): MeasurementEvaluationResult {
+        val (low, high) = when (gender) {
+            GenderType.MALE -> 8.6f to 16.7f
+            GenderType.FEMALE -> 18.5f to 26.7f
+        }
+        val state = when {
+            value < low -> EvaluationState.LOW
+            value > high -> EvaluationState.HIGH
+            else -> EvaluationState.NORMAL
+        }
+        return MeasurementEvaluationResult(value, low, high, state)
     }
 
     /**
